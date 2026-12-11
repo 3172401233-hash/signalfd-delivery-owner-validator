@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signalfd-delivery-owner-validator"
+version = "1.0.0"
+description = "Generation-fenced signalfd delivery, PID-safe child attribution, and SLO validator"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Feedback Task" }]
+
+[project.scripts]
+signalfd-delivery-owner-validator = "signalfd_delivery_owner_validator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["signalfd_delivery_owner_validator*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
